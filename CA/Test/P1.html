@@ -1,0 +1,1360 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TCS iON / NTA CBT Mock Test - Who, What, Where?</title>
+  <style>
+    :root {
+      --primary: #1a4f8b;
+      --primary-dark: #123863;
+      --accent: #0073e6;
+      --bg: #f2f4f8;
+      --card-bg: #ffffff;
+      --border: #d0d7de;
+      --text: #1f2328;
+      --muted: #57606a;
+      --not-visited: #e0e0e0;
+      --not-visited-text: #333333;
+      --not-answered: #e53935;
+      --answered: #2e7d32;
+      --marked: #6a1b9a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Header */
+    header {
+      background-color: var(--primary);
+      color: #ffffff;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+      z-index: 10;
+    }
+
+    .exam-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+    }
+
+    .exam-subtitle {
+      font-size: 0.8rem;
+      opacity: 0.85;
+      margin-top: 2px;
+    }
+
+    .timer-box {
+      background-color: var(--primary-dark);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 8px 16px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .timer-label {
+      font-size: 0.85rem;
+      font-weight: 400;
+      opacity: 0.9;
+    }
+
+    .timer-pulse {
+      background-color: #b71c1c !important;
+      border-color: #ff8a80 !important;
+      animation: pulseRed 1s infinite;
+    }
+
+    @keyframes pulseRed {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.7); }
+      50% { transform: scale(1.04); box-shadow: 0 0 12px 4px rgba(229, 57, 53, 0.7); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 57, 53, 0); }
+    }
+
+    /* Main Split Layout */
+    #quiz-container {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* Left Question Area */
+    .question-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: var(--card-bg);
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .question-header {
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #fafbfc;
+    }
+
+    .q-number {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .q-category {
+      font-size: 0.8rem;
+      background: #e8f0fe;
+      color: #1967d2;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .question-body {
+      padding: 24px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    .question-text {
+      font-size: 1.1rem;
+      line-height: 1.55;
+      margin-bottom: 22px;
+      font-weight: 500;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 750px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background-color: #fff;
+    }
+
+    .option-item:hover {
+      border-color: var(--accent);
+      background-color: #f4f9ff;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background-color: #eaf2fb;
+      font-weight: 600;
+    }
+
+    .option-item input[type="radio"] {
+      accent-color: var(--primary);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    /* Bottom Action Bar */
+    .action-bar {
+      padding: 14px 24px;
+      border-top: 1px solid var(--border);
+      background-color: #f8f9fa;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 9px 16px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, opacity 0.15s;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: #ffffff;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: #eef1f5;
+    }
+
+    .btn-warning {
+      background-color: #fff3e0;
+      color: #e65100;
+      border-color: #ffcc80;
+    }
+
+    .btn-warning:hover {
+      background-color: #ffe0b2;
+    }
+
+    .btn-purple {
+      background-color: var(--marked);
+      color: #ffffff;
+      border-color: var(--marked);
+    }
+
+    .btn-purple:hover {
+      background-color: #53137a;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: #005bb5;
+    }
+
+    .btn-submit {
+      background-color: var(--answered);
+      color: #ffffff;
+      border-color: var(--answered);
+      padding: 9px 22px;
+    }
+
+    .btn-submit:hover {
+      background-color: #1b5e20;
+    }
+
+    /* Right Palette Sidebar */
+    .palette-panel {
+      width: 330px;
+      background-color: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .legend-box {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 0.8rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-badge {
+      width: 24px;
+      height: 24px;
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.75rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .badge-gray { background-color: var(--not-visited); color: var(--not-visited-text); border: 1px solid #bdbdbd; }
+    .badge-red { background-color: var(--not-answered); }
+    .badge-green { background-color: var(--answered); }
+    .badge-purple { background-color: var(--marked); border-radius: 50%; }
+
+    .palette-header {
+      padding: 10px 16px;
+      background-color: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .palette-grid {
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      overflow-y: auto;
+      align-content: start;
+      flex: 1;
+    }
+
+    .palette-btn {
+      width: 44px;
+      height: 40px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.1s;
+    }
+
+    .palette-btn:hover {
+      transform: scale(1.06);
+    }
+
+    .palette-btn.active-q {
+      outline: 2.5px solid #000;
+      outline-offset: 2px;
+    }
+
+    .status-not-visited {
+      background-color: var(--not-visited);
+      color: var(--not-visited-text);
+      border-color: #bdbdbd;
+    }
+
+    .status-not-answered {
+      background-color: var(--not-answered);
+      color: #ffffff;
+    }
+
+    .status-answered {
+      background-color: var(--answered);
+      color: #ffffff;
+    }
+
+    .status-marked {
+      background-color: var(--marked);
+      color: #ffffff;
+      border-radius: 50%;
+    }
+
+    /* Results & Analytics Dashboard */
+    #results-container {
+      display: none;
+      flex: 1;
+      overflow-y: auto;
+      padding: 28px;
+      background-color: var(--bg);
+    }
+
+    .results-wrapper {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .scorecard-header {
+      background: #ffffff;
+      padding: 24px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+
+    .scorecard-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .scorecard-top h2 {
+      color: var(--primary);
+      font-size: 1.4rem;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .stat-card {
+      padding: 16px;
+      border-radius: 6px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    .stat-card.total { background: #e8f0fe; border-color: #b6d4fe; color: #084298; }
+    .stat-card.correct { background: #e8f5e9; border-color: #a5d6a7; color: #1b5e20; }
+    .stat-card.incorrect { background: #ffebee; border-color: #ef9a9a; color: #b71c1c; }
+    .stat-card.unattempted { background: #f5f5f5; border-color: #d6d6d6; color: #424242; }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .review-section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+
+    .review-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 5px solid #9e9e9e;
+      border-radius: 6px;
+      padding: 18px 22px;
+      margin-bottom: 16px;
+    }
+
+    .review-card.rev-correct { border-left-color: var(--answered); }
+    .review-card.rev-incorrect { border-left-color: var(--not-answered); }
+    .review-card.rev-unattempted { border-left-color: #757575; }
+
+    .review-q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .status-pill {
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+    }
+
+    .pill-correct { background: #e8f5e9; color: #1b5e20; }
+    .pill-incorrect { background: #ffebee; color: #b71c1c; }
+    .pill-unattempted { background: #eeeeee; color: #424242; }
+
+    .review-q-text {
+      font-size: 1.02rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .review-answers {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+      background: #f9fafb;
+      padding: 10px 14px;
+      border-radius: 4px;
+    }
+
+    .explanation-box {
+      background: #fffde7;
+      border: 1px solid #fff59d;
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: #333;
+    }
+
+    @media (max-width: 850px) {
+      #quiz-container { flex-direction: column; overflow-y: auto; }
+      body { height: auto; overflow: auto; }
+      .palette-panel { width: 100%; border-top: 2px solid var(--border); }
+      .review-answers { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <div class="exam-title">WHO, WHAT, WHERE? — National Institutions &amp; Heads</div>
+      <div class="exam-subtitle">TCS iON / NTA Computer-Based Test (CBT) • +1 Mark per Correct | 0 Negative</div>
+    </div>
+    <div class="timer-box" id="timer-box">
+      <span class="timer-label">Time Left:</span>
+      <span id="timer-display">10:00</span>
+    </div>
+  </header>
+
+  <!-- Quiz Split Interface -->
+  <main id="quiz-container">
+    <section class="question-panel">
+      <div class="question-header">
+        <span class="q-number" id="q-number">Question 1 of 54</span>
+        <span class="q-category" id="q-category">Constitutional Head</span>
+      </div>
+
+      <div class="question-body">
+        <div class="question-text" id="question-text">Loading question...</div>
+        <div class="options-list" id="options-list"></div>
+      </div>
+
+      <div class="action-bar">
+        <div class="btn-group">
+          <button type="button" class="btn-secondary" id="btn-prev" onclick="prevQuestion()">Previous</button>
+          <button type="button" class="btn-warning" onclick="clearResponse()">Clear Response</button>
+          <button type="button" class="btn-purple" onclick="markForReview()">Mark for Review</button>
+          <button type="button" class="btn-primary" id="btn-next" onclick="nextQuestion()">Save &amp; Next</button>
+        </div>
+        <button type="button" class="btn-submit" onclick="confirmSubmit()">Submit Test</button>
+      </div>
+    </section>
+
+    <aside class="palette-panel">
+      <div class="legend-box">
+        <div class="legend-item"><span class="legend-badge badge-gray" id="count-not-visited">0</span> Not Visited</div>
+        <div class="legend-item"><span class="legend-badge badge-red" id="count-not-answered">0</span> Not Answered</div>
+        <div class="legend-item"><span class="legend-badge badge-green" id="count-answered">0</span> Answered</div>
+        <div class="legend-item"><span class="legend-badge badge-purple" id="count-marked">0</span> Marked for Review</div>
+      </div>
+      <div class="palette-header">Question Navigation Palette</div>
+      <div class="palette-grid" id="palette-grid"></div>
+    </aside>
+  </main>
+
+  <!-- Results & Analytics Dashboard -->
+  <section id="results-container">
+    <div class="results-wrapper">
+      <div class="scorecard-header">
+        <div class="scorecard-top">
+          <h2>CBT Scorecard &amp; Performance Analytics</h2>
+          <button type="button" class="btn-primary" onclick="retakeTest()">Retake Test</button>
+        </div>
+        <div class="summary-grid">
+          <div class="stat-card total">
+            <div class="stat-value" id="stat-score">0 / 54</div>
+            <div class="stat-label">Total Score</div>
+          </div>
+          <div class="stat-card correct">
+            <div class="stat-value" id="stat-correct">0</div>
+            <div class="stat-label">Correct</div>
+          </div>
+          <div class="stat-card incorrect">
+            <div class="stat-value" id="stat-incorrect">0</div>
+            <div class="stat-label">Incorrect</div>
+          </div>
+          <div class="stat-card unattempted">
+            <div class="stat-value" id="stat-unattempted">0</div>
+            <div class="stat-label">Unattempted</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-section-title">Detailed Question-by-Question Review &amp; Revision Notes</div>
+      <div id="review-list"></div>
+    </div>
+  </section>
+
+  <script>
+    const baseQuestions = [
+      // 1. CONSTITUTIONAL HEAD
+      {
+        category: "1. Constitutional Head",
+        q: "Who is listed as the 15th President of India in the provided revision sheet?",
+        options: ["Droupadi Murmu", "C. P. Radhakrishnan", "Shri Narendra Modi", "Pratibha Patil"],
+        answer: 0,
+        explanation: "Droupadi Murmu is listed as the 15th President of India under Section 1 (Constitutional Head). Revision Tip: Cover the right column and recall the name from the post, then reverse the process."
+      },
+      {
+        category: "1. Constitutional Head",
+        q: "Who is listed as the 15th Vice President of India?",
+        options: ["Jagdeep Dhankhar", "C. P. Radhakrishnan", "Harivansh Narayan Singh", "M. Venkaiah Naidu"],
+        answer: 1,
+        explanation: "C. P. Radhakrishnan is listed as the 15th Vice President of India (and also serves as the Speaker/Chairman of Rajya Sabha)."
+      },
+      {
+        category: "1. Constitutional Head",
+        q: "What ordinal rank is assigned to Prime Minister Shri Narendra Modi under the Constitutional Head section?",
+        options: ["14th", "16th", "15th", "17th"],
+        answer: 2,
+        explanation: "Shri Narendra Modi is listed as the 15th Prime Minister of India. Notice that President, Vice President, and Prime Minister all carry the 15th rank in the table."
+      },
+
+      // 2. JUDICIAL HEAD
+      {
+        category: "2. Judicial Head",
+        q: "Who is listed as the 53rd Chief Justice of the Supreme Court?",
+        options: ["Justice Sanjiv Khanna", "Justice B. R. Gavai", "J. Prakash Shrivastava", "Justice Suryakant"],
+        answer: 3,
+        explanation: "Justice Suryakant is listed as the 53rd Chief Justice of the Supreme Court under Section 2 (Judicial Head)."
+      },
+      {
+        category: "2. Judicial Head",
+        q: "Who holds the post of the 16th Attorney General of India?",
+        options: ["Tushar Mehta", "R. Venkataramani", "K. K. Venugopal", "Mukul Rohatgi"],
+        answer: 1,
+        explanation: "R. Venkataramani is the 16th Attorney General of India, whereas Tushar Mehta is the Solicitor General of India."
+      },
+      {
+        category: "2. Judicial Head",
+        q: "Who is the Solicitor General of India according to the revision sheet?",
+        options: ["R. Venkataramani", "J. Prakash Shrivastava", "Tushar Mehta", "Ajay Manikrao Khanwilkar"],
+        answer: 2,
+        explanation: "Tushar Mehta is listed as the Solicitor General of India under Judicial Head."
+      },
+      {
+        category: "2. Judicial Head",
+        q: "Who is the Chairperson of the National Green Tribunal (NGT)?",
+        options: ["J. Prakash Shrivastava", "Justice Suryakant", "Dinesh Maheshwari", "Ranjana Prakash Desai"],
+        answer: 0,
+        explanation: "J. Prakash Shrivastava is the Chairperson of the National Green Tribunal (NGT)."
+      },
+
+      // 3. PARLIAMENTARY HEAD
+      {
+        category: "3. Parliamentary Head",
+        q: "Who is listed as the Speaker (Chairman) of the Rajya Sabha?",
+        options: ["Harivansh Narayan Singh", "Om Birla", "J. P. Nadda", "C. P. Radhakrishnan"],
+        answer: 3,
+        explanation: "C. P. Radhakrishnan (the 15th Vice President) is listed as the Speaker of the Rajya Sabha."
+      },
+      {
+        category: "3. Parliamentary Head",
+        q: "Who is the Deputy Speaker (Deputy Chairman) of the Rajya Sabha?",
+        options: ["Pramod Chandra Mody", "Harivansh Narayan Singh", "Mallikarjun Kharge", "Utpal Kumar Singh"],
+        answer: 1,
+        explanation: "Harivansh Narayan Singh is listed as the Deputy Speaker of the Rajya Sabha."
+      },
+      {
+        category: "3. Parliamentary Head",
+        q: "Who is the Secretary General of the Rajya Sabha?",
+        options: ["Utpal Kumar Singh", "Pramod Kumar Mishra", "Pramod Chandra Mody", "T. V. Somanathan"],
+        answer: 2,
+        explanation: "Pramod Chandra Mody is the Secretary General of the Rajya Sabha (do not confuse with Utpal Kumar Singh, who is Secretary General of the Lok Sabha)."
+      },
+      {
+        category: "3. Parliamentary Head",
+        q: "Who serves as the Leader of Opposition in the Rajya Sabha?",
+        options: ["Mallikarjun Kharge", "Rahul Gandhi", "J. P. Nadda", "Harivansh Narayan Singh"],
+        answer: 0,
+        explanation: "Mallikarjun Kharge is the Leader of Opposition in the Rajya Sabha, whereas Rahul Gandhi is the Leader of Opposition in the Lok Sabha."
+      },
+      {
+        category: "3. Parliamentary Head",
+        q: "Who is the Leader of the ruling party in the Rajya Sabha?",
+        options: ["Shri Narendra Modi", "Om Birla", "C. P. Radhakrishnan", "J. P. Nadda"],
+        answer: 3,
+        explanation: "J. P. Nadda is listed as the Leader of the ruling party in the Rajya Sabha."
+      },
+      {
+        category: "3. Parliamentary Head",
+        q: "Who is the Speaker of the 18th Lok Sabha?",
+        options: ["Utpal Kumar Singh", "Om Birla", "C. P. Radhakrishnan", "J. P. Nadda"],
+        answer: 1,
+        explanation: "Om Birla is listed as the Speaker of the 18th Lok Sabha."
+      },
+      {
+        category: "3. Parliamentary Head",
+        q: "Who is the Leader of Opposition in the Lok Sabha?",
+        options: ["Mallikarjun Kharge", "Utpal Kumar Singh", "Rahul Gandhi", "Gyanesh Kumar"],
+        answer: 2,
+        explanation: "Rahul Gandhi is the Leader of Opposition in the Lok Sabha."
+      },
+      {
+        category: "3. Parliamentary Head",
+        q: "Who holds the position of Secretary General of the Lok Sabha?",
+        options: ["Utpal Kumar Singh", "Pramod Chandra Mody", "Rajiv Gauba", "Govind Mohan"],
+        answer: 0,
+        explanation: "Utpal Kumar Singh is the Secretary General of the Lok Sabha."
+      },
+
+      // 4. ELECTION COMMISSION
+      {
+        category: "4. Election Commission",
+        q: "Who is listed as the 26th Chief Election Commissioner of India?",
+        options: ["Rajiv Kumar", "Vivek Joshi", "Sukhbir Singh Sandhu", "Gyanesh Kumar"],
+        answer: 3,
+        explanation: "Gyanesh Kumar is listed as the 26th Chief Election Commissioner under Section 4."
+      },
+      {
+        category: "4. Election Commission",
+        q: "Which pair of officials serves as Election Commissioners alongside the Chief Election Commissioner?",
+        options: [
+          "Ajay Bhadoo and R. K. Gupta",
+          "Vivek Joshi and Sukhbir Singh Sandhu",
+          "Umesh Sinha and Sudip Jain",
+          "Chandrabhushan Kumar and Vivek Joshi"
+        ],
+        answer: 1,
+        explanation: "Vivek Joshi and Sukhbir Singh Sandhu are the two Election Commissioners."
+      },
+      {
+        category: "4. Election Commission",
+        q: "Which of the following is NOT listed among the Deputy Election Commissioners in the sheet?",
+        options: ["Ajay Bhadoo", "R. K. Gupta", "Sukhbir Singh Sandhu", "Chandrabhushan Kumar"],
+        answer: 2,
+        explanation: "Sukhbir Singh Sandhu is an Election Commissioner. The five Deputy Election Commissioners listed are Ajay Bhadoo, R. K. Gupta, Umesh Sinha, Chandrabhushan Kumar, and Sudip Jain."
+      },
+
+      // 5. COMPTROLLER & AUDITOR GENERAL
+      {
+        category: "5. CAG & CGA",
+        q: "Who is listed as the 15th Comptroller and Auditor General (CAG) of India?",
+        options: ["Sanjay Murthy", "Girish Chandra Murmu", "TCA Kalyani", "T. V. Somanathan"],
+        answer: 0,
+        explanation: "Sanjay Murthy is listed as the 15th Comptroller and Auditor General (CAG)."
+      },
+      {
+        category: "5. CAG & CGA",
+        q: "Who is the 29th Comptroller General of Accounts (CGA)?",
+        options: ["Sanjay Murthy", "Arvind Shrivastava", "Nidhi Tiwari", "TCA Kalyani"],
+        answer: 3,
+        explanation: "TCA Kalyani is listed as the 29th Comptroller General of Accounts (CGA)."
+      },
+
+      // 6. ARMED FORCES HEAD
+      {
+        category: "6. Armed Forces Head",
+        q: "Who is the Supreme Commander of the Indian Armed Forces?",
+        options: ["Chief of Defence Staff N. S. Raja Subramani", "President Smt. Droupadi Murmu", "Prime Minister Shri Narendra Modi", "NSA Ajit Doval"],
+        answer: 1,
+        explanation: "President Smt. Droupadi Murmu is listed as the Supreme Commander of the Armed Forces."
+      },
+      {
+        category: "6. Armed Forces Head",
+        q: "Who is the 29th Chief of Air Staff?",
+        options: ["Krishna Swaminathan", "Dhiraj Seth", "Ashutosh Dixit", "V. R. Chaudhari"],
+        answer: 2,
+        explanation: "Ashutosh Dixit is the 29th Chief of Air Staff. Quick Cue: AIR → Air Staff."
+      },
+      {
+        category: "6. Armed Forces Head",
+        q: "Who is the 27th Chief of Naval Staff?",
+        options: ["Krishna Swaminathan", "Dhiraj Seth", "S. Paramesh", "Ashutosh Dixit"],
+        answer: 0,
+        explanation: "Krishna Swaminathan is the 27th Chief of Naval Staff. Quick Cue: NAVY → Naval Staff."
+      },
+      {
+        category: "6. Armed Forces Head",
+        q: "Who is the 31st Chief of Army Staff?",
+        options: ["Lt. General Rajiv Ghai", "N. S. Raja Subramani", "Upendra Dwivedi", "Dhiraj Seth"],
+        answer: 3,
+        explanation: "Dhiraj Seth is the 31st Chief of Army Staff. Quick Cue: ARMY → Army Staff."
+      },
+      {
+        category: "6. Armed Forces Head",
+        q: "Who is the 3rd Chief of Defence Staff (CDS), responsible for coordinating the three services at the defence leadership level?",
+        options: ["Anil Chauhan", "N. S. Raja Subramani", "Dhiraj Seth", "Lt. General Rajiv Ghai"],
+        answer: 1,
+        explanation: "N. S. Raja Subramani is the 3rd Chief of Defence Staff (CDS). Quick Cue: CDS → coordinates the three services at the defence leadership level."
+      },
+      {
+        category: "6. Armed Forces Head",
+        q: "Who serves as the Director General of Military Operations (DGMO)?",
+        options: ["Dhiraj Seth", "N. S. Raja Subramani", "Lt. General Rajiv Ghai", "Rajesh Kumar Singh"],
+        answer: 2,
+        explanation: "Lt. General Rajiv Ghai is the DG, Military Operations (DGMO)."
+      },
+
+      // 7. SECRETARIES & ADVISORS
+      {
+        category: "7. Secretaries & Advisors",
+        q: "Who is the Cabinet Secretary of India according to the provided notes?",
+        options: ["T. V. Somanathan", "Pramod Kumar Mishra", "Govind Mohan", "Vikram Misri"],
+        answer: 0,
+        explanation: "T. V. Somanathan is listed as the Cabinet Secretary."
+      },
+      {
+        category: "7. Secretaries & Advisors",
+        q: "Who are the Principal Secretary and Private Secretary to the Prime Minister, respectively?",
+        options: [
+          "T. V. Somanathan and Nidhi Tiwari",
+          "Ajit Doval and Aneesh Dayal Singh",
+          "Pramod Chandra Mody and Nidhi Tiwari",
+          "Pramod Kumar Mishra and Nidhi Tiwari"
+        ],
+        answer: 3,
+        explanation: "Pramod Kumar Mishra is the Principal Secretary to the Prime Minister, and Nidhi Tiwari is the Private Secretary to the PM."
+      },
+      {
+        category: "7. Secretaries & Advisors",
+        q: "Who is the 35th Foreign Secretary of India?",
+        options: ["Govind Mohan", "Vikram Misri", "Vinay Mohan Kwatra", "Rajesh Kumar Singh"],
+        answer: 1,
+        explanation: "Vikram Misri is the 35th Foreign Secretary. Quick Cue: FOREIGN → external relations."
+      },
+      {
+        category: "7. Secretaries & Advisors",
+        q: "Who is the Home Secretary of India?",
+        options: ["Rajesh Kumar Singh", "Arvind Shrivastava", "Govind Mohan", "Ajay Bhalla"],
+        answer: 2,
+        explanation: "Govind Mohan is the Home Secretary. Quick Cue: HOME → internal administration."
+      },
+      {
+        category: "7. Secretaries & Advisors",
+        q: "What does the supplied revision page state for the post of Finance Secretary?",
+        options: ["T. V. Somanathan", "Arvind Shrivastava", "Not specified in the supplied page", "Anantha Nageswaran"],
+        answer: 2,
+        explanation: "The sheet explicitly notes 'Not specified in the supplied page' for the Finance Secretary."
+      },
+      {
+        category: "7. Secretaries & Advisors",
+        q: "Who holds the posts of Defence Secretary and Revenue Secretary, respectively?",
+        options: [
+          "Govind Mohan and Rajesh Kumar Singh",
+          "Rajesh Kumar Singh and Arvind Shrivastava",
+          "Arvind Shrivastava and Vikram Misri",
+          "Giridhar Aramane and Sanjay Malhotra"
+        ],
+        answer: 1,
+        explanation: "Rajesh Kumar Singh is Defence Secretary and Arvind Shrivastava is Revenue Secretary. Quick Cue: REVENUE → tax/revenue administration."
+      },
+      {
+        category: "7. Secretaries & Advisors",
+        q: "Who is the National Security Advisor (NSA) and who is the Deputy National Security Advisor?",
+        options: [
+          "Ajit Doval and Parag Jain",
+          "Mahesh Dixit and Aneesh Dayal Singh",
+          "Ajit Doval and Aneesh Dayal Singh",
+          "Ajay Kumar Sood and Ajit Doval"
+        ],
+        answer: 2,
+        explanation: "Ajit Doval is the National Security Advisor (NSA) and Aneesh Dayal Singh is the Deputy National Security Advisor."
+      },
+      {
+        category: "7. Secretaries & Advisors",
+        q: "Who are the Chief Economic Advisor and the Principal Scientific Adviser, respectively?",
+        options: [
+          "Arvind Panagariya and Ajay Kumar Sood",
+          "Anantha Nageswaran and Anuraj Jain",
+          "Ashok Kumar Lahiri and Ajay Kumar",
+          "Anantha Nageswaran and Ajay Kumar Sood"
+        ],
+        answer: 3,
+        explanation: "Anantha Nageswaran is the Chief Economic Advisor, and Ajay Kumar Sood is the Principal Scientific Adviser."
+      },
+
+      // 8. INTELLIGENCE & INVESTIGATION ORGANIZATIONS
+      {
+        category: "8. Intelligence & Investigation",
+        q: "Which two individuals are listed as Vigilance Commissioners in the Central Vigilance Commission (CVC)?",
+        options: [
+          "Praveen Sood and Raj Kumar Goyal",
+          "A. S. Rajeev and Praveen Vashisht",
+          "Mahesh Dixit and Parag Jain",
+          "Rakesh Agrawal and Rahul Navin"
+        ],
+        answer: 1,
+        explanation: "A. S. Rajeev and Praveen Vashisht are both listed as Vigilance Commissioners, CVC."
+      },
+      {
+        category: "8. Intelligence & Investigation",
+        q: "Who is the Director of the Central Bureau of Investigation (CBI)?",
+        options: ["Rahul Navin", "Rakesh Agrawal", "Praveen Sood", "Anurag Garg"],
+        answer: 2,
+        explanation: "Praveen Sood is the Director of the CBI."
+      },
+      {
+        category: "8. Intelligence & Investigation",
+        q: "Who is the Chief Information Commissioner (CIC)?",
+        options: ["Raj Kumar Goyal", "Heeralal Samariya", "A. S. Rajeev", "Ajay Kumar"],
+        answer: 0,
+        explanation: "Raj Kumar Goyal is listed as the Chief Information Commissioner."
+      },
+      {
+        category: "8. Intelligence & Investigation",
+        q: "Who heads the Intelligence Bureau (IB) and the Research and Analysis Wing (RAW), respectively?",
+        options: [
+          "Parag Jain (IB) and Mahesh Dixit (RAW)",
+          "Tapan Deka (IB) and Ravi Sinha (RAW)",
+          "Rakesh Agrawal (IB) and Praveen Sood (RAW)",
+          "Mahesh Dixit (IB) and Parag Jain (RAW)"
+        ],
+        answer: 3,
+        explanation: "Mahesh Dixit is Head of Intelligence Bureau (IB) and Parag Jain is Head of Research and Analysis Wing (RAW)."
+      },
+      {
+        category: "8. Intelligence & Investigation",
+        q: "Match the agency heads correctly: NIA, ED, and NCB.",
+        options: [
+          "NIA: Rahul Navin | ED: Rakesh Agrawal | NCB: Anurag Garg",
+          "NIA: Rakesh Agrawal | ED: Rahul Navin | NCB: Anurag Garg",
+          "NIA: Anurag Garg | ED: Praveen Sood | NCB: Rahul Navin",
+          "NIA: Rakesh Agrawal | ED: Anurag Garg | NCB: Praveen Vashisht"
+        ],
+        answer: 1,
+        explanation: "DG, NIA = Rakesh Agrawal; Director, ED = Rahul Navin; DG, NCB = Anurag Garg."
+      },
+
+      // 9. PARAMILITARY / OTHER FORCE HEADS
+      {
+        category: "9. Paramilitary / Force Heads",
+        q: "Which individual holds dual charge as Director General of both Sashastra Seema Bal (SSB) and ITBP in the provided sheet?",
+        options: ["Praveen Kumar", "Gyanendra Pratap Singh", "Sanjay Singhal", "Praveer Ranjan"],
+        answer: 2,
+        explanation: "Sanjay Singhal is listed as both DG, Sashastra Seema Bal (SSB) and Director General, ITBP."
+      },
+      {
+        category: "9. Paramilitary / Force Heads",
+        q: "Who is the Director General of the Border Security Force (BSF)?",
+        options: ["Praveen Kumar", "Gyanendra Pratap Singh", "B. Srinivasan", "Vikas Lakhera"],
+        answer: 0,
+        explanation: "Praveen Kumar is listed as DG, Border Security Force (BSF)."
+      },
+      {
+        category: "9. Paramilitary / Force Heads",
+        q: "Who is the Director General of CRPF and CISF, respectively?",
+        options: [
+          "Praveer Ranjan (CRPF) and Gyanendra Pratap Singh (CISF)",
+          "Anish Dayal Singh (CRPF) and Nina Singh (CISF)",
+          "B. Srinivasan (CRPF) and Alok Sharma (CISF)",
+          "Gyanendra Pratap Singh (CRPF) and Praveer Ranjan (CISF)"
+        ],
+        answer: 3,
+        explanation: "Gyanendra Pratap Singh is DG, CRPF and Praveer Ranjan is DG, Central Industrial Security Force (CISF)."
+      },
+      {
+        category: "9. Paramilitary / Force Heads",
+        q: "Who leads the National Security Guard (NSG) and the Special Protection Group (SPG), respectively?",
+        options: [
+          "Alok Sharma (NSG) and B. Srinivasan (SPG)",
+          "B. Srinivasan (NSG) and Alok Sharma (SPG)",
+          "Virendra Vats (NSG) and Piyush Anand (SPG)",
+          "S. Paramesh (NSG) and Alok Sharma (SPG)"
+        ],
+        answer: 1,
+        explanation: "B. Srinivasan is DG, National Security Guard (NSG) and Alok Sharma is Director, Special Protection Group (SPG)."
+      },
+      {
+        category: "9. Paramilitary / Force Heads",
+        q: "Who is the Director General of the National Cadet Corps (NCC)?",
+        options: ["S. Paramesh", "Piyush Anand", "Virendra Vats", "Jitendra Kumar"],
+        answer: 2,
+        explanation: "Virendra Vats is DG, National Cadet Corps (NCC)."
+      },
+      {
+        category: "9. Paramilitary / Force Heads",
+        q: "Who is the Director General of the Indian Coast Guard (ICG)?",
+        options: ["S. Paramesh", "Krishna Swaminathan", "Vikas Lakhera", "Vivek Srivastava"],
+        answer: 0,
+        explanation: "S. Paramesh is Director General, Indian Coast Guard (ICG)."
+      },
+      {
+        category: "9. Paramilitary / Force Heads",
+        q: "Who heads the National Disaster Relief Force (NDRF) and Assam Rifles, respectively?",
+        options: [
+          "Vikas Lakhera (NDRF) and Piyush Anand (Assam Rifles)",
+          "Jitendra Kumar (NDRF) and Vivek Srivastava (Assam Rifles)",
+          "Piyush Anand (NDRF) and Jitendra Kumar (Assam Rifles)",
+          "Piyush Anand (NDRF) and Vikas Lakhera (Assam Rifles)"
+        ],
+        answer: 3,
+        explanation: "Piyush Anand is DG, NDRF and Vikas Lakhera is DG, Assam Rifles."
+      },
+      {
+        category: "9. Paramilitary / Force Heads",
+        q: "Who is the DG of Railway Protection Force (RPF) and Director General of Home Guards (HG), respectively?",
+        options: [
+          "Vivek Srivastava (RPF) and Jitendra Kumar (HG)",
+          "Jitendra Kumar (RPF) and Vivek Srivastava (HG)",
+          "Praveen Kumar (RPF) and Sanjay Singhal (HG)",
+          "Jitendra Kumar (RPF) and Praveer Ranjan (HG)"
+        ],
+        answer: 1,
+        explanation: "Jitendra Kumar is DG, Railway Protection Force (RPF) and Vivek Srivastava is Director General, Home Guards (HG)."
+      },
+
+      // 10. CHAIRPERSONS & SECRETARIES OF COMMISSIONS
+      {
+        category: "10. Commissions & Institutions",
+        q: "Who are the Chairman, Deputy Chairman, and Interim CEO of NITI Aayog as per the sheet?",
+        options: [
+          "PM Narendra Modi, Suman Bery, and B. V. R. Subrahmanyam",
+          "PM Narendra Modi, Arvind Panagariya, and Anuraj Jain",
+          "PM Narendra Modi, Ashok Kumar Lahiri, and Anuraj Jain",
+          "PM Narendra Modi, Ashok Kumar Lahiri, and S. Gopalakrishnan"
+        ],
+        answer: 2,
+        explanation: "Chairman, NITI Aayog = Prime Minister Narendra Modi; Deputy Chairman = Ashok Kumar Lahiri; Interim CEO = Anuraj Jain."
+      },
+      {
+        category: "10. Commissions & Institutions",
+        q: "Who is the Chairperson of the Union Public Service Commission (UPSC)?",
+        options: ["Ajay Kumar", "S. Gopalakrishnan", "Preeti Sudan", "Manoj Soni"],
+        answer: 0,
+        explanation: "Ajay Kumar is listed as the Chairperson, UPSC (whereas S. Gopalakrishnan is Chairman, SSC)."
+      },
+      {
+        category: "10. Commissions & Institutions",
+        q: "Who is the Chairman of the 23rd Law Commission?",
+        options: ["Ranjana Prakash Desai", "Rituraj Awasthi", "Ajay Manikrao Khanwilkar", "Dinesh Maheshwari"],
+        answer: 3,
+        explanation: "Dinesh Maheshwari is the Chairman of the 23rd Law Commission."
+      },
+      {
+        category: "10. Commissions & Institutions",
+        q: "Who are the Chairpersons of the National Commission for Women (NCW) and National Backward Classes Commission (NCBC), respectively?",
+        options: [
+          "Rekha Sharma (NCW) and Hansraj Gangaram Ahir (NCBC)",
+          "Vijaya Rahatkar (NCW) and Shadhvi Niranjan Jyoti (NCBC)",
+          "Shadhvi Niranjan Jyoti (NCW) and Vijaya Rahatkar (NCBC)",
+          "Ranjana Prakash Desai (NCW) and Vijaya Rahatkar (NCBC)"
+        ],
+        answer: 1,
+        explanation: "Vijaya Rahatkar is Chairperson, National Commission for Women; Shadhvi Niranjan Jyoti is Chairperson, National Backward Classes Commission."
+      },
+      {
+        category: "10. Commissions & Institutions",
+        q: "Who is the Chairman of the Staff Selection Commission (SSC)?",
+        options: ["Ajay Kumar", "S. Kishore", "S. Gopalakrishnan", "Anuraj Jain"],
+        answer: 2,
+        explanation: "S. Gopalakrishnan is Chairman, Staff Selection Commission (SSC)."
+      },
+      {
+        category: "10. Commissions & Institutions",
+        q: "Who is the Chairman of the 8th Pay Commission?",
+        options: ["Ranjana Prakash Desai", "Arvind Panagariya", "Dinesh Maheshwari", "Ashok Kumar Lahiri"],
+        answer: 0,
+        explanation: "Ranjana Prakash Desai is listed as the Chairman of the 8th Pay Commission."
+      },
+      {
+        category: "10. Commissions & Institutions",
+        q: "Who are the Chairpersons of the Lokpal of India and the 16th Finance Commission, respectively?",
+        options: [
+          "Pinaki Chandra Ghose (Lokpal) and N. K. Singh (16th FC)",
+          "Arvind Panagariya (Lokpal) and Ajay Manikrao Khanwilkar (16th FC)",
+          "Dinesh Maheshwari (Lokpal) and Anantha Nageswaran (16th FC)",
+          "Ajay Manikrao Khanwilkar (Lokpal) and Arvind Panagariya (16th FC)"
+        ],
+        answer: 3,
+        explanation: "Ajay Manikrao Khanwilkar is Chairperson, Lokpal of India, and Arvind Panagariya is Chairman, 16th Finance Commission."
+      }
+    ];
+
+    // Active runtime questions array (shuffled dynamically on every start/retake)
+    let questions = [];
+
+    function buildShuffledQuestions() {
+      return baseQuestions.map(item => {
+        const paired = item.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === item.answer
+        }));
+
+        // Fisher-Yates shuffle on options so answer keys vary randomly across A, B, C, D
+        for (let i = paired.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [paired[i], paired[j]] = [paired[j], paired[i]];
+        }
+
+        return {
+          category: item.category,
+          q: item.q,
+          options: paired.map(p => p.text),
+          answer: paired.findIndex(p => p.isCorrect),
+          explanation: item.explanation
+        };
+      });
+    }
+
+    const TOTAL_TIME = 10 * 60; // 10 minutes in seconds
+    let timeRemaining = TOTAL_TIME;
+    let timerInterval = null;
+    let currentIdx = 0;
+
+    // State per question: { selected: null | number, visited: boolean, marked: boolean }
+    let userState = [];
+
+    function initTest() {
+      questions = buildShuffledQuestions();
+      timeRemaining = TOTAL_TIME;
+      currentIdx = 0;
+      userState = questions.map(() => ({
+        selected: null,
+        visited: false,
+        marked: false
+      }));
+      userState[0].visited = true;
+
+      document.getElementById("results-container").style.display = "none";
+      document.getElementById("quiz-container").style.display = "flex";
+      document.getElementById("timer-box").classList.remove("timer-pulse");
+
+      renderPalette();
+      renderQuestion();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        timeRemaining--;
+        updateTimerUI();
+        if (timeRemaining <= 0) {
+          clearInterval(timerInterval);
+          submitTest(true);
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const mins = Math.floor(Math.max(0, timeRemaining) / 60);
+      const secs = Math.max(0, timeRemaining) % 60;
+      const formatted = `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+      document.getElementById("timer-display").textContent = formatted;
+
+      const timerBox = document.getElementById("timer-box");
+      if (timeRemaining < 120) {
+        timerBox.classList.add("timer-pulse");
+      } else {
+        timerBox.classList.remove("timer-pulse");
+      }
+    }
+
+    function getStatusClass(state) {
+      if (state.marked) return "status-marked";
+      if (!state.visited) return "status-not-visited";
+      if (state.selected !== null) return "status-answered";
+      return "status-not-answered";
+    }
+
+    function updateLegendCounts() {
+      let notVisited = 0, notAnswered = 0, answered = 0, marked = 0;
+      userState.forEach(s => {
+        if (s.marked) {
+          marked++;
+        } else if (!s.visited) {
+          notVisited++;
+        } else if (s.selected !== null) {
+          answered++;
+        } else {
+          notAnswered++;
+        }
+      });
+      document.getElementById("count-not-visited").textContent = notVisited;
+      document.getElementById("count-not-answered").textContent = notAnswered;
+      document.getElementById("count-answered").textContent = answered;
+      document.getElementById("count-marked").textContent = marked;
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById("palette-grid");
+      grid.innerHTML = "";
+
+      questions.forEach((_, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = idx + 1;
+        btn.className = `palette-btn ${getStatusClass(userState[idx])} ${idx === currentIdx ? "active-q" : ""}`;
+        btn.onclick = () => jumpToQuestion(idx);
+        grid.appendChild(btn);
+      });
+
+      updateLegendCounts();
+    }
+
+    function renderQuestion() {
+      const item = questions[currentIdx];
+      const state = userState[currentIdx];
+      state.visited = true;
+
+      document.getElementById("q-number").textContent = `Question ${currentIdx + 1} of ${questions.length}`;
+      document.getElementById("q-category").textContent = item.category;
+      document.getElementById("question-text").textContent = item.q;
+
+      const optionsList = document.getElementById("options-list");
+      optionsList.innerHTML = "";
+
+      item.options.forEach((optText, optIdx) => {
+        const label = document.createElement("label");
+        label.className = `option-item ${state.selected === optIdx ? "selected" : ""}`;
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "cbt-option";
+        radio.value = optIdx;
+        radio.checked = state.selected === optIdx;
+        radio.onchange = () => selectOption(optIdx);
+
+        const span = document.createElement("span");
+        span.textContent = `${String.fromCharCode(65 + optIdx)}. ${optText}`;
+
+        label.appendChild(radio);
+        label.appendChild(span);
+        optionsList.appendChild(label);
+      });
+
+      document.getElementById("btn-prev").disabled = currentIdx === 0;
+      document.getElementById("btn-next").textContent = currentIdx === questions.length - 1 ? "Save" : "Save & Next";
+
+      renderPalette();
+    }
+
+    function selectOption(optIdx) {
+      userState[currentIdx].selected = optIdx;
+      userState[currentIdx].marked = false;
+      renderQuestion();
+    }
+
+    function jumpToQuestion(idx) {
+      currentIdx = idx;
+      userState[currentIdx].visited = true;
+      renderQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        currentIdx--;
+        userState[currentIdx].visited = true;
+        renderQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (currentIdx < questions.length - 1) {
+        currentIdx++;
+        userState[currentIdx].visited = true;
+        renderQuestion();
+      } else {
+        renderPalette();
+      }
+    }
+
+    function clearResponse() {
+      userState[currentIdx].selected = null;
+      userState[currentIdx].marked = false;
+      renderQuestion();
+    }
+
+    function markForReview() {
+      userState[currentIdx].marked = true;
+      userState[currentIdx].visited = true;
+      if (currentIdx < questions.length - 1) {
+        currentIdx++;
+        userState[currentIdx].visited = true;
+      }
+      renderQuestion();
+    }
+
+    function confirmSubmit() {
+      const answeredCount = userState.filter(s => s.selected !== null).length;
+      const proceed = confirm(
+        `Submit Test?\n\nAnswered: ${answeredCount} / ${questions.length}\nUnattempted: ${questions.length - answeredCount}`
+      );
+      if (proceed) {
+        submitTest(false);
+      }
+    }
+
+    function submitTest(isAuto) {
+      clearInterval(timerInterval);
+      document.getElementById("quiz-container").style.display = "none";
+      document.getElementById("results-container").style.display = "block";
+      document.getElementById("timer-box").classList.remove("timer-pulse");
+
+      let correct = 0;
+      let incorrect = 0;
+      let unattempted = 0;
+
+      const reviewList = document.getElementById("review-list");
+      reviewList.innerHTML = "";
+
+      questions.forEach((item, idx) => {
+        const chosen = userState[idx].selected;
+        let cardClass = "rev-unattempted";
+        let pillClass = "pill-unattempted";
+        let statusText = "Unattempted";
+        let userAnswerText = "Not Attempted";
+
+        if (chosen === null) {
+          unattempted++;
+        } else if (chosen === item.answer) {
+          correct++;
+          cardClass = "rev-correct";
+          pillClass = "pill-correct";
+          statusText = "Correct (+1)";
+          userAnswerText = `${String.fromCharCode(65 + chosen)}. ${item.options[chosen]}`;
+        } else {
+          incorrect++;
+          cardClass = "rev-incorrect";
+          pillClass = "pill-incorrect";
+          statusText = "Incorrect (0)";
+          userAnswerText = `${String.fromCharCode(65 + chosen)}. ${item.options[chosen]}`;
+        }
+
+        const correctAnswerText = `${String.fromCharCode(65 + item.answer)}. ${item.options[item.answer]}`;
+
+        const card = document.createElement("div");
+        card.className = `review-card ${cardClass}`;
+        card.innerHTML = `
+          <div class="review-q-header">
+            <span>Q${idx + 1} • ${item.category}</span>
+            <span class="status-pill ${pillClass}">${statusText}</span>
+          </div>
+          <div class="review-q-text">${item.q}</div>
+          <div class="review-answers">
+            <div><strong>Your Choice:</strong> ${userAnswerText}</div>
+            <div><strong>Correct Answer:</strong> ${correctAnswerText}</div>
+          </div>
+          <div class="explanation-box"><strong>Explanation &amp; Revision Cue:</strong> ${item.explanation}</div>
+        `;
+        reviewList.appendChild(card);
+      });
+
+      document.getElementById("stat-score").textContent = `${correct} / ${questions.length}`;
+      document.getElementById("stat-correct").textContent = correct;
+      document.getElementById("stat-incorrect").textContent = incorrect;
+      document.getElementById("stat-unattempted").textContent = unattempted;
+    }
+
+    function retakeTest() {
+      initTest();
+    }
+
+    // Initialize on load
+    window.onload = initTest;
+  </script>
+</body>
+</html>

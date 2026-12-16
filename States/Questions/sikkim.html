@@ -1,0 +1,981 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TCS iON / NTA CBT Mock Test - Sikkim GK (22 MCQs)</title>
+<style>
+  :root {
+    --primary-blue: #1a4b84;
+    --secondary-blue: #2980b9;
+    --bg-gray: #f0f2f5;
+    --border-color: #d1d5db;
+    --not-visited: #e5e7eb;
+    --not-answered: #ef4444;
+    --answered: #22c55e;
+    --marked: #8b5cf6;
+    --text-dark: #1f2937;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-gray);
+    color: var(--text-dark);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Header */
+  header {
+    background-color: var(--primary-blue);
+    color: #ffffff;
+    padding: 12px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    z-index: 10;
+  }
+
+  .exam-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .exam-subtitle {
+    font-size: 0.85rem;
+    opacity: 0.9;
+  }
+
+  .timer-box {
+    background-color: #ffffff;
+    color: var(--text-dark);
+    padding: 6px 16px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 1.15rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: inset 0 0 4px rgba(0,0,0,0.15);
+  }
+
+  .timer-box.danger {
+    background-color: #fee2e2;
+    color: #dc2626;
+    border: 2px solid #dc2626;
+    animation: pulseRed 1s infinite;
+  }
+
+  @keyframes pulseRed {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+    50% { transform: scale(1.04); box-shadow: 0 0 10px 4px rgba(220, 38, 38, 0.4); }
+    100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+  }
+
+  /* Main Split Layout */
+  #quiz-container {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+  }
+
+  /* Left Question Area */
+  .question-panel {
+    flex: 7;
+    background: #ffffff;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border-color);
+  }
+
+  .question-header {
+    padding: 12px 24px;
+    border-bottom: 1px solid var(--border-color);
+    background-color: #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+  }
+
+  .marks-badge {
+    font-size: 0.85rem;
+    color: #15803d;
+    background: #dcfce7;
+    padding: 3px 10px;
+    border-radius: 12px;
+  }
+
+  .question-body {
+    flex: 1;
+    padding: 24px;
+    overflow-y: auto;
+  }
+
+  .question-text {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .option-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    background: #ffffff;
+  }
+
+  .option-item:hover {
+    background-color: #f1f5f9;
+    border-color: var(--secondary-blue);
+  }
+
+  .option-item.selected {
+    background-color: #eff6ff;
+    border-color: var(--primary-blue);
+    font-weight: 600;
+  }
+
+  .option-item input[type="radio"] {
+    margin-right: 14px;
+    transform: scale(1.2);
+    accent-color: var(--primary-blue);
+    cursor: pointer;
+  }
+
+  /* Bottom Action Bar */
+  .action-bar {
+    padding: 14px 24px;
+    border-top: 1px solid var(--border-color);
+    background-color: #f8fafc;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 10px;
+  }
+
+  button {
+    padding: 9px 16px;
+    border: none;
+    border-radius: 4px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  button:active {
+    transform: scale(0.98);
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .btn-prev, .btn-next {
+    background-color: var(--secondary-blue);
+    color: #fff;
+  }
+
+  .btn-clear {
+    background-color: #e5e7eb;
+    color: #374151;
+    border: 1px solid #d1d5db;
+  }
+
+  .btn-review {
+    background-color: var(--marked);
+    color: #fff;
+  }
+
+  .btn-submit {
+    background-color: #16a34a;
+    color: #fff;
+    padding: 9px 22px;
+  }
+
+  /* Right Navigation Palette */
+  .palette-panel {
+    flex: 3;
+    min-width: 290px;
+    max-width: 360px;
+    background-color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .candidate-info {
+    padding: 12px 16px;
+    background: #e2e8f0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--primary-blue);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+  }
+
+  .legend-grid {
+    padding: 12px 16px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    font-size: 0.8rem;
+    border-bottom: 1px solid var(--border-color);
+    background: #ffffff;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .legend-box {
+    width: 22px;
+    height: 22px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #fff;
+  }
+
+  .legend-box.gray { background: var(--not-visited); color: #374151; border: 1px solid #9ca3af; }
+  .legend-box.red { background: var(--not-answered); }
+  .legend-box.green { background: var(--answered); }
+  .legend-box.purple { background: var(--marked); }
+
+  .palette-title {
+    padding: 10px 16px;
+    background: var(--primary-blue);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+
+  .palette-grid {
+    padding: 16px;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    overflow-y: auto;
+    align-content: start;
+    flex: 1;
+  }
+
+  .q-btn {
+    height: 38px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    border: 1px solid #9ca3af;
+    background: var(--not-visited);
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .q-btn.active {
+    outline: 3px solid #1e3a8a;
+    outline-offset: 1px;
+  }
+
+  .q-btn.status-not-visited {
+    background-color: var(--not-visited);
+    color: #1f2937;
+  }
+
+  .q-btn.status-not-answered {
+    background-color: var(--not-answered);
+    color: #ffffff;
+    border-color: #b91c1c;
+  }
+
+  .q-btn.status-answered {
+    background-color: var(--answered);
+    color: #ffffff;
+    border-color: #15803d;
+  }
+
+  .q-btn.status-marked {
+    background-color: var(--marked);
+    color: #ffffff;
+    border-color: #6d28d9;
+  }
+
+  /* Results Dashboard */
+  #results-container {
+    display: none;
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    background-color: var(--bg-gray);
+  }
+
+  .results-wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .scorecard-header {
+    background: #ffffff;
+    padding: 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+
+  .stat-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+    border-top: 4px solid var(--primary-blue);
+  }
+
+  .stat-card.correct { border-top-color: var(--answered); }
+  .stat-card.incorrect { border-top-color: var(--not-answered); }
+  .stat-card.unattempted { border-top-color: #6b7280; }
+
+  .stat-value {
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 0.9rem;
+    color: #4b5563;
+    font-weight: 600;
+  }
+
+  .review-section-title {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--primary-blue);
+  }
+
+  .review-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    border-left: 5px solid #9ca3af;
+  }
+
+  .review-card.correct { border-left-color: var(--answered); }
+  .review-card.incorrect { border-left-color: var(--not-answered); }
+
+  .review-q-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: 700;
+  }
+
+  .badge-status {
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: #fff;
+  }
+
+  .badge-correct { background: var(--answered); }
+  .badge-incorrect { background: var(--not-answered); }
+  .badge-unattempted { background: #6b7280; }
+
+  .review-options {
+    margin: 12px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.95rem;
+  }
+
+  .rev-opt {
+    padding: 8px 12px;
+    border-radius: 4px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+  }
+
+  .rev-opt.is-correct {
+    background: #dcfce7;
+    border-color: #22c55e;
+    font-weight: 600;
+    color: #14532d;
+  }
+
+  .rev-opt.is-wrong {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #7f1d1d;
+  }
+
+  .explanation-box {
+    margin-top: 12px;
+    padding: 12px 16px;
+    background: #eff6ff;
+    border-left: 4px solid var(--secondary-blue);
+    border-radius: 4px;
+    font-size: 0.92rem;
+    line-height: 1.5;
+  }
+
+  .btn-retake {
+    background-color: var(--primary-blue);
+    color: #ffffff;
+    padding: 12px 24px;
+    font-size: 1rem;
+  }
+
+  @media (max-width: 768px) {
+    #quiz-container {
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    body {
+      overflow: auto;
+      height: auto;
+    }
+    .palette-panel {
+      max-width: 100%;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="exam-title">GOVT. EXAM CBT PORTAL — GENERAL AWARENESS</div>
+    <div class="exam-subtitle">Topic: Sikkim Complete Static GK, Polity &amp; Current Leadership</div>
+  </div>
+  <div class="timer-box" id="timer-box">
+    <span>Time Left:</span>
+    <span id="timer-display">10:00</span>
+  </div>
+</header>
+
+<!-- Main CBT Interface -->
+<div id="quiz-container">
+  <div class="question-panel">
+    <div class="question-header">
+      <span id="q-number-label">Question No. 1</span>
+      <span class="marks-badge">+1.00 Mark | No Negative Marking</span>
+    </div>
+    <div class="question-body">
+      <div class="question-text" id="question-text"></div>
+      <div class="options-list" id="options-list"></div>
+    </div>
+    <div class="action-bar">
+      <div class="btn-group">
+        <button class="btn-prev" id="btn-prev" onclick="prevQuestion()">Previous</button>
+        <button class="btn-next" id="btn-next" onclick="nextQuestion()">Next</button>
+        <button class="btn-clear" onclick="clearResponse()">Clear Response</button>
+        <button class="btn-review" onclick="markForReview()">Mark for Review</button>
+      </div>
+      <button class="btn-submit" onclick="confirmSubmit()">Submit Test</button>
+    </div>
+  </div>
+
+  <div class="palette-panel">
+    <div class="candidate-info">
+      <div class="avatar">C</div>
+      <div>
+        <div style="font-weight: 700; font-size: 0.95rem;">Candidate</div>
+        <div style="font-size: 0.8rem; color: #475569;">Paper: Sikkim State GK (22 MCQs)</div>
+      </div>
+    </div>
+    <div class="legend-grid">
+      <div class="legend-item"><span class="legend-box gray" id="cnt-not-visited">22</span> Not Visited</div>
+      <div class="legend-item"><span class="legend-box red" id="cnt-not-answered">0</span> Not Answered</div>
+      <div class="legend-item"><span class="legend-box green" id="cnt-answered">0</span> Answered</div>
+      <div class="legend-item"><span class="legend-box purple" id="cnt-marked">0</span> Marked for Review</div>
+    </div>
+    <div class="palette-title">Question Palette</div>
+    <div class="palette-grid" id="palette-grid"></div>
+  </div>
+</div>
+
+<!-- Results Dashboard -->
+<div id="results-container">
+  <div class="results-wrapper">
+    <div class="scorecard-header">
+      <div>
+        <h2 style="color: var(--primary-blue); margin-bottom: 4px;">Examination Scorecard &amp; Analytics</h2>
+        <p style="color: #4b5563; font-size: 0.95rem;">Sikkim Complete Static GK &amp; Current Leadership — 22 Questions Assessment</p>
+      </div>
+      <button class="btn-retake" onclick="retakeTest()">Retake Test</button>
+    </div>
+
+    <div class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="res-score" style="color: var(--primary-blue);">0 / 22</div>
+        <div class="stat-label">Total Score</div>
+      </div>
+      <div class="stat-card correct">
+        <div class="stat-value" id="res-correct" style="color: var(--answered);">0</div>
+        <div class="stat-label">Correct</div>
+      </div>
+      <div class="stat-card incorrect">
+        <div class="stat-value" id="res-incorrect" style="color: var(--not-answered);">0</div>
+        <div class="stat-label">Incorrect</div>
+      </div>
+      <div class="stat-card unattempted">
+        <div class="stat-value" id="res-unattempted" style="color: #6b7280;">0</div>
+        <div class="stat-label">Unattempted</div>
+      </div>
+    </div>
+
+    <div class="review-section-title">Detailed Question-by-Question Review</div>
+    <div id="review-list"></div>
+  </div>
+</div>
+
+<script>
+  const questions = [
+    {
+      q: "On which exact date did Sikkim officially attain statehood within the Indian Union?",
+      options: ["15 August 1974", "26 January 1975", "16 May 1975", "22 April 1976"],
+      answer: 2,
+      explanation: "Sikkim became a state of India on 16 May 1975. Memory Formula: 16 – 22 – 36 (16 May 1975, 22nd State, 36th Amendment)."
+    },
+    {
+      q: "Sikkim became which numbered state of India upon its integration in 1975?",
+      options: ["21st State", "22nd State", "23rd State", "24th State"],
+      answer: 1,
+      explanation: "Sikkim is the 22nd State of India. Memory Formula: 16 – 22 – 36 (16 May 1975 → 22nd State → 36th Constitutional Amendment)."
+    },
+    {
+      q: "Which Constitutional Amendment Act granted full statehood to Sikkim?",
+      options: ["35th Amendment Act, 1974", "36th Amendment Act, 1975", "38th Amendment Act, 1975", "42nd Amendment Act, 1976"],
+      answer: 1,
+      explanation: "The 36th Constitutional Amendment Act, 1975 made Sikkim a full-fledged state of India. Memory Formula: Political Sequence 16 – 22 – 36."
+    },
+    {
+      q: "Who served as the first Chief Minister of Sikkim after it became an Indian state in 1975?",
+      options: ["Nar Bahadur Bhandari", "Pawan Kumar Chamling", "Kazi Lhendup Dorjee", "B. B. Lal"],
+      answer: 2,
+      explanation: "Kazi Lhendup Dorjee Khangsarpa was the first Chief Minister of Sikkim, as confirmed by the official Sikkim 50-year statehood portal. Note the exact spelling: Kazi Lhendup Dorjee (not Landup Dorji)."
+    },
+    {
+      q: "Who was appointed as the first Governor of Sikkim?",
+      options: ["B. B. Lal", "Homi J. H. Taleyarkhan", "Kazi Lhendup Dorjee", "Bipen Bihari"],
+      answer: 0,
+      explanation: "The first Governor of Sikkim was B. B. Lal (Brij Bihari Lal). Be careful not to confuse the name with 'Bipen Bihari'."
+    },
+    {
+      q: "What is the constitutional strength of the Sikkim Legislative Assembly (Vidhan Sabha)?",
+      options: ["30 seats", "31 seats", "32 seats", "40 seats"],
+      answer: 2,
+      explanation: "The constitutional strength of the Sikkim Vidhan Sabha is 32 seats. While 31 may occasionally appear in statistical tables due to vacancy/election-status reporting, 32 is the standard figure to memorize. Memory Formula: 1 – 1 – 32."
+    },
+    {
+      q: "What is the parliamentary representation of Sikkim in the Lok Sabha and Rajya Sabha respectively?",
+      options: ["2 Lok Sabha, 1 Rajya Sabha", "1 Lok Sabha, 1 Rajya Sabha", "1 Lok Sabha, 2 Rajya Sabha", "2 Lok Sabha, 2 Rajya Sabha"],
+      answer: 1,
+      explanation: "Sikkim has 1 Lok Sabha seat and 1 Rajya Sabha seat. Use the Sikkim Numbers Formula: 1 – 1 – 32 (1 Lok Sabha, 1 Rajya Sabha, 32 Vidhan Sabha)."
+    },
+    {
+      q: "Which of the following sets represents the four core official languages identified by the Government of Sikkim?",
+      options: ["Hindi, Nepali, Bhutia, Lepcha", "English, Nepali, Bhutia (Sikkimese), Lepcha", "Jaunkha, Lepcha, Bhutia, English", "Nepali, Tibetan, Limbu, English"],
+      answer: 1,
+      explanation: "The Government of Sikkim identifies English, Nepali, Sikkimese (Bhutia), and Lepcha as official languages. Memory Formula: N – B – L – E (Nepali – Bhutia – Lepcha – English). Note: 'Jaunkha' is an incorrect spelling."
+    },
+    {
+      q: "According to the Education Department of Sikkim, how many regional languages are recognized as State languages?",
+      options: ["4 regional languages", "8 regional languages", "11 regional languages", "14 regional languages"],
+      answer: 2,
+      explanation: "Alongside the four core official languages (Nepali, Bhutia, Lepcha, English), the Education Department states that 11 regional languages are recognized as State languages."
+    },
+    {
+      q: "Which languages are specifically listed on the Sikkim Legislative Assembly's official page as being used in Assembly proceedings?",
+      options: ["Nepali, Bhutia, Lepcha, Hindi, and English", "Nepali, Bhutia, and Lepcha only", "English and Hindi only", "Nepali, Limbu, Tamang, and English"],
+      answer: 0,
+      explanation: "The Sikkim Legislative Assembly's official page specifically lists Nepali, Bhutia, and Lepcha, along with Hindi and English as languages used in Assembly proceedings."
+    },
+    {
+      q: "Sikkim shares its international borders with which three countries?",
+      options: ["China, Nepal, and Myanmar", "China, Nepal, and Bhutan", "Nepal, Bhutan, and Bangladesh", "China, Bhutan, and Tibet"],
+      answer: 1,
+      explanation: "Sikkim shares international borders with China (North), Nepal (West), and Bhutan (East). Memory Formula: C – N – B."
+    },
+    {
+      q: "Which country lies directly to the West of Sikkim?",
+      options: ["China", "Bhutan", "Nepal", "Bangladesh"],
+      answer: 2,
+      explanation: "According to the directional border mapping: China lies to the North, Nepal to the West, Bhutan to the East, and West Bengal to the South."
+    },
+    {
+      q: "Sikkim shares its sole Indian state border with which state, and in which direction?",
+      options: ["Assam to the East", "West Bengal to the South", "Bihar to the South-West", "Arunachal Pradesh to the North-East"],
+      answer: 1,
+      explanation: "West Bengal is the only Indian state bordering Sikkim, located directly to its South."
+    },
+    {
+      q: "Which mountain peak in Sikkim is recognized as the highest peak in the state and India's highest peak?",
+      options: ["Nanda Devi", "Kanchenjunga", "Kamet", "Kabru"],
+      answer: 1,
+      explanation: "Kanchenjunga is the highest peak in Sikkim. Geography Memory Formula: Sikkim → Kanchenjunga → India's Highest Peak."
+    },
+    {
+      q: "Why does Khangchendzonga National Park hold a unique distinction among UNESCO World Heritage Sites in India?",
+      options: ["It is India's largest Cultural Site", "It is India's first Natural Site", "It is India's only Mixed UNESCO World Heritage Site", "It is India's highest-altitude Biosphere Site"],
+      answer: 2,
+      explanation: "Khangchendzonga National Park in Sikkim is India's only Mixed UNESCO World Heritage Site (combining both cultural and natural significance). Memory Formula: Khangchendzonga → Sikkim → Mixed Site → UNESCO."
+    },
+    {
+      q: "The traditional folk dance/cultural performance 'Chu-Faat' is associated with which community of Sikkim?",
+      options: ["Nepali community", "Lepcha community", "Bhutia community", "Limbu community"],
+      answer: 2,
+      explanation: "As noted in the important one-liners, Chu-Faat is associated with the Bhutia community of Sikkim."
+    },
+    {
+      q: "The traditional 'Maruni' dance/tradition belongs to which community in Sikkim?",
+      options: ["Bhutia community", "Nepali community", "Lepcha community", "Tibetan community"],
+      answer: 1,
+      explanation: "Maruni is a traditional cultural form associated with the Nepali community of Sikkim."
+    },
+    {
+      q: "Which major festival celebrated in Sikkim is noted as a prominent Buddhist festival?",
+      options: ["Saga Dawa", "Maruni", "Chu-Faat", "Bihu"],
+      answer: 0,
+      explanation: "Saga Dawa is a major Buddhist festival celebrated in Sikkim, while Losar is the Tibetan Buddhist New Year."
+    },
+    {
+      q: "What does the 'Losar' festival celebrated in Sikkim signify?",
+      options: ["Harvest festival of the Lepchas", "Tibetan Buddhist New Year", "Worship of Mount Kanchenjunga", "Foundation Day of Gangtok"],
+      answer: 1,
+      explanation: "Losar is celebrated as the Tibetan Buddhist New Year in Sikkim."
+    },
+    {
+      q: "In the 'Sikkim Master Memory Formula', what does the code '16 – 22 – 36' stand for?",
+      options: ["16 Districts, 22 Blocks, 36 Panchayats", "16 May 1975, 22nd State, 36th Amendment", "16 Lok Sabha, 22 Rajya Sabha, 36 Vidhan Sabha", "16 Languages, 22 Peaks, 36 Rivers"],
+      answer: 1,
+      explanation: "The Political Master Memory Formula '16 – 22 – 36' stands for: 16 May 1975 (Statehood date), 22nd State of India, and 36th Constitutional Amendment Act, 1975."
+    },
+    {
+      q: "Who is the current Chief Minister of Sikkim?",
+      options: ["Pawan Kumar Chamling", "Prem Singh Tamang (P. S. Golay)", "Kazi Lhendup Dorjee", "Bhaichung Bhutia"],
+      answer: 1,
+      explanation: "Prem Singh Tamang (popularly known as P. S. Golay) of the Sikkim Krantikari Morcha (SKM) is the incumbent Chief Minister of Sikkim, serving continuously since May 2019 (and re-elected for his second consecutive term in June 2024)."
+    },
+    {
+      q: "Who is the current Governor of Sikkim?",
+      options: ["Om Prakash Mathur", "Lakshman Prasad Acharya", "Dushyant Kumar Gautam", "Ganga Prasad"],
+      answer: 2,
+      explanation: "Dushyant Kumar Gautam is the current Governor of Sikkim. He was appointed in October 2026 and assumed office on 19 October 2026, succeeding Om Prakash Mathur."
+    }
+  ];
+
+  let currentIdx = 0;
+  let userAnswers = new Array(questions.length).fill(null);
+  // Statuses: 'not-visited', 'not-answered', 'answered', 'marked'
+  let qStatus = new Array(questions.length).fill('not-visited');
+  let timeRemaining = 600; // 10 minutes in seconds
+  let timerInterval = null;
+
+  function initTest() {
+    currentIdx = 0;
+    userAnswers = new Array(questions.length).fill(null);
+    qStatus = new Array(questions.length).fill('not-visited');
+    timeRemaining = 600;
+
+    document.getElementById('quiz-container').style.display = 'flex';
+    document.getElementById('results-container').style.display = 'none';
+    document.getElementById('timer-box').style.display = 'flex';
+    document.getElementById('timer-box').classList.remove('danger');
+
+    buildPalette();
+    loadQuestion(0);
+    startTimer();
+  }
+
+  function startTimer() {
+    if (timerInterval) clearInterval(timerInterval);
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      timeRemaining--;
+      updateTimerDisplay();
+      if (timeRemaining <= 0) {
+        clearInterval(timerInterval);
+        submitTest();
+      }
+    }, 1000);
+  }
+
+  function updateTimerDisplay() {
+    const mins = Math.floor(timeRemaining / 60);
+    const secs = timeRemaining % 60;
+    const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    document.getElementById('timer-display').textContent = formatted;
+
+    const timerBox = document.getElementById('timer-box');
+    if (timeRemaining < 120) {
+      timerBox.classList.add('danger');
+    } else {
+      timerBox.classList.remove('danger');
+    }
+  }
+
+  function buildPalette() {
+    const grid = document.getElementById('palette-grid');
+    grid.innerHTML = '';
+    questions.forEach((_, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'q-btn status-not-visited';
+      btn.id = `pal-btn-${idx}`;
+      btn.textContent = idx + 1;
+      btn.onclick = () => loadQuestion(idx);
+      grid.appendChild(btn);
+    });
+  }
+
+  function loadQuestion(idx) {
+    if (qStatus[idx] === 'not-visited') {
+      qStatus[idx] = userAnswers[idx] !== null ? 'answered' : 'not-answered';
+    }
+
+    currentIdx = idx;
+    const qObj = questions[idx];
+
+    document.getElementById('q-number-label').textContent = `Question No. ${idx + 1} of ${questions.length}`;
+    document.getElementById('question-text').textContent = qObj.q;
+
+    const optionsList = document.getElementById('options-list');
+    optionsList.innerHTML = '';
+
+    qObj.options.forEach((opt, optIdx) => {
+      const label = document.createElement('label');
+      label.className = 'option-item' + (userAnswers[idx] === optIdx ? ' selected' : '');
+
+      const radio = document.createElement('input');
+      radio.type = 'radio';
+      radio.name = 'cbt-option';
+      radio.value = optIdx;
+      radio.checked = userAnswers[idx] === optIdx;
+      radio.onchange = () => selectOption(optIdx);
+
+      const span = document.createElement('span');
+      span.textContent = opt;
+
+      label.appendChild(radio);
+      label.appendChild(span);
+      optionsList.appendChild(label);
+    });
+
+    document.getElementById('btn-prev').disabled = (idx === 0);
+    document.getElementById('btn-next').disabled = (idx === questions.length - 1);
+
+    updatePaletteUI();
+  }
+
+  function selectOption(optIdx) {
+    userAnswers[currentIdx] = optIdx;
+    qStatus[currentIdx] = 'answered';
+
+    const items = document.querySelectorAll('.option-item');
+    items.forEach((item, i) => {
+      if (i === optIdx) item.classList.add('selected');
+      else item.classList.remove('selected');
+    });
+
+    updatePaletteUI();
+  }
+
+  function clearResponse() {
+    userAnswers[currentIdx] = null;
+    qStatus[currentIdx] = 'not-answered';
+    loadQuestion(currentIdx);
+  }
+
+  function markForReview() {
+    qStatus[currentIdx] = 'marked';
+    updatePaletteUI();
+    if (currentIdx < questions.length - 1) {
+      loadQuestion(currentIdx + 1);
+    }
+  }
+
+  function prevQuestion() {
+    if (currentIdx > 0) {
+      loadQuestion(currentIdx - 1);
+    }
+  }
+
+  function nextQuestion() {
+    if (currentIdx < questions.length - 1) {
+      loadQuestion(currentIdx + 1);
+    }
+  }
+
+  function updatePaletteUI() {
+    let notVisited = 0, notAnswered = 0, answered = 0, marked = 0;
+
+    questions.forEach((_, idx) => {
+      const btn = document.getElementById(`pal-btn-${idx}`);
+      btn.className = 'q-btn';
+      if (idx === currentIdx) btn.classList.add('active');
+
+      const st = qStatus[idx];
+      if (st === 'not-visited') {
+        btn.classList.add('status-not-visited');
+        notVisited++;
+      } else if (st === 'not-answered') {
+        btn.classList.add('status-not-answered');
+        notAnswered++;
+      } else if (st === 'answered') {
+        btn.classList.add('status-answered');
+        answered++;
+      } else if (st === 'marked') {
+        btn.classList.add('status-marked');
+        marked++;
+      }
+    });
+
+    document.getElementById('cnt-not-visited').textContent = notVisited;
+    document.getElementById('cnt-not-answered').textContent = notAnswered;
+    document.getElementById('cnt-answered').textContent = answered;
+    document.getElementById('cnt-marked').textContent = marked;
+  }
+
+  function confirmSubmit() {
+    submitTest();
+  }
+
+  function submitTest() {
+    clearInterval(timerInterval);
+    document.getElementById('quiz-container').style.display = 'none';
+    document.getElementById('timer-box').style.display = 'none';
+    document.getElementById('results-container').style.display = 'block';
+
+    let correct = 0;
+    let incorrect = 0;
+    let unattempted = 0;
+
+    const reviewList = document.getElementById('review-list');
+    reviewList.innerHTML = '';
+
+    questions.forEach((qObj, idx) => {
+      const userAns = userAnswers[idx];
+      let statusClass = '';
+      let badgeHTML = '';
+
+      if (userAns === null) {
+        unattempted++;
+        badgeHTML = '<span class="badge-status badge-unattempted">Unattempted</span>';
+      } else if (userAns === qObj.answer) {
+        correct++;
+        statusClass = 'correct';
+        badgeHTML = '<span class="badge-status badge-correct">Correct (+1)</span>';
+      } else {
+        incorrect++;
+        statusClass = 'incorrect';
+        badgeHTML = '<span class="badge-status badge-incorrect">Incorrect (0)</span>';
+      }
+
+      const card = document.createElement('div');
+      card.className = `review-card ${statusClass}`;
+
+      let optsHTML = '';
+      qObj.options.forEach((optText, optIdx) => {
+        let optClass = 'rev-opt';
+        let tag = '';
+        if (optIdx === qObj.answer) {
+          optClass += ' is-correct';
+          tag = ' ✓ (Correct Answer)';
+        } else if (optIdx === userAns && userAns !== qObj.answer) {
+          optClass += ' is-wrong';
+          tag = ' ✗ (Your Choice)';
+        }
+        optsHTML += `<div class="${optClass}">${String.fromCharCode(65 + optIdx)}. ${optText}${tag}</div>`;
+      });
+
+      card.innerHTML = `
+        <div class="review-q-header">
+          <span>Question ${idx + 1}</span>
+          ${badgeHTML}
+        </div>
+        <div style="font-weight: 600; margin-bottom: 10px;">${qObj.q}</div>
+        <div class="review-options">${optsHTML}</div>
+        <div class="explanation-box">
+          <strong>Explanation &amp; Memory Trick:</strong> ${qObj.explanation}
+        </div>
+      `;
+      reviewList.appendChild(card);
+    });
+
+    document.getElementById('res-score').textContent = `${correct} / ${questions.length}`;
+    document.getElementById('res-correct').textContent = correct;
+    document.getElementById('res-incorrect').textContent = incorrect;
+    document.getElementById('res-unattempted').textContent = unattempted;
+  }
+
+  function retakeTest() {
+    initTest();
+  }
+
+  // Start test on load
+  window.onload = initTest;
+</script>
+</body>
+</html>
